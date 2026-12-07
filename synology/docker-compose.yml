@@ -4,9 +4,10 @@
 # vom bestehenden PBS "proxbackup"; er selbst wird nicht als Backup-Ziel
 # fuer PVE eingetragen.
 #
-# Image: gebaut aus diesem Repo (Workflow build_ghcr.yaml, Commit db0be3e),
-# proxmox-backup-server 4.2.14-1, Debian 13.8 (Build 29.11.2026 mit
-# dist-upgrade, Enterprise-Paketquelle im Image abgeschaltet). Tag + Digest fest.
+# Image: gebaut aus diesem Repo (Workflow build_ghcr.yaml, Commit 2e7acdb),
+# proxmox-backup-server 4.2.15-1 (Upstream-Tag v4.2.15), Debian 13.8 (Build
+# 07.12.2026 mit dist-upgrade, Enterprise-Paketquelle im Image abgeschaltet).
+# Tag + Digest fest.
 #
 # Vorbereitung (einmalig, per SSH als root auf der Synology):
 #   - Shared Folder "pbs" auf dem Btrfs-Volume anlegen (DSM: Papierkorb aus,
@@ -22,7 +23,7 @@
 
 services:
   pbs:
-    image: ghcr.io/wiesideluxe/proxmox-backup-server:v4.2.14-3@sha256:b469cfeeaa33bd2d082abc9294f2250fb16583aa3574431b758f70b6e0ce9148
+    image: ghcr.io/wiesideluxe/proxmox-backup-server:v4.2.15-1@sha256:ad46d761ce83f6214ae208167e509b612324b524ac68cbe457f9b885cbc7e9cc
     container_name: pbs
     hostname: pbs-lebensquell
     ports:
